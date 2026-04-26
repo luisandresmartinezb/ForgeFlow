@@ -1,0 +1,55 @@
+<section class="projects">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Gestión documental</p>
+      <h1>Proyectos ForgeFlow</h1>
+      <p>Centraliza proyectos, repositorios de GitHub y documentación asociada.</p>
+    </div>
+
+    <button (click)="openModal()">+ Crear proyecto</button>
+  </div>
+
+  <div class="empty-state" *ngIf="projects.length === 0">
+    <h2>No hay proyectos todavía</h2>
+    <p>Crea tu primer proyecto para empezar a organizar documentación y enlaces.</p>
+    <button (click)="openModal()">Crear primer proyecto</button>
+  </div>
+
+  <div class="projects-grid" *ngIf="projects.length > 0">
+    <article class="project-card" *ngFor="let p of projects; let i = index">
+      <span class="status">Activo</span>
+      <h2>{{ p.name }}</h2>
+      <p>{{ p.description }}</p>
+
+      <div class="links">
+        <a *ngIf="p.github" [href]="p.github" target="_blank">Repositorio GitHub</a>
+        <a *ngIf="p.document" [href]="p.document" target="_blank">Documento Word/Drive</a>
+      </div>
+
+      <button class="danger" (click)="deleteProject(i)">Eliminar</button>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2>Nuevo proyecto</h2>
+
+      <label>Nombre del proyecto</label>
+      <input [(ngModel)]="name" placeholder="Ej: Proyecto final Angular" />
+
+      <label>Descripción</label>
+      <textarea [(ngModel)]="description" rows="4" placeholder="Explica brevemente el proyecto"></textarea>
+
+      <label>Repositorio GitHub</label>
+      <input [(ngModel)]="github" placeholder="https://github.com/usuario/repositorio" />
+
+      <label>Documento Word / Drive</label>
+      <input [(ngModel)]="document" placeholder="https://..." />
+
+      <div class="modal-actions">
+        <button (click)="saveProject()">Guardar proyecto</button>
+        <button class="secondary" (click)="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</section>

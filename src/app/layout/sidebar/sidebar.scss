@@ -1,0 +1,19 @@
+.logo {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+}
+
+  a:hover {
+    background: #2c2c3e;
+  }

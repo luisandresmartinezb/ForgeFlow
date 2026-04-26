@@ -1,0 +1,50 @@
+<section class="tasks">
+  <div class="page-header">
+    <div>
+      <h1>Tareas</h1>
+      <p>Crea, edita y gestiona las tareas del proyecto.</p>
+    </div>
+
+    <button (click)="openModal()">+ Añadir tarea</button>
+  </div>
+
+  <div class="task-list">
+    <article class="task-card" *ngFor="let task of tasks; let i = index">
+      <div>
+        <h2>{{ task.title }}</h2>
+        <p>{{ task.description }}</p>
+        <small>Fecha límite: {{ task.dueDate }}</small>
+      </div>
+
+      <div class="actions">
+        <button (click)="editTask(i)">Editar</button>
+        <button class="danger" (click)="deleteTask(i)">Eliminar</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2>{{ editingIndex !== null ? 'Editar tarea' : 'Nueva tarea' }}</h2>
+
+      <label>Título</label>
+      <input [(ngModel)]="title" placeholder="Ej: Diseñar pantalla de login" />
+
+      <label>¿En qué consiste la tarea?</label>
+      <textarea [(ngModel)]="description"
+                rows="4"
+                placeholder="Describe la tarea..."></textarea>
+
+      <label>Fecha límite</label>
+      <input type="date" [(ngModel)]="dueDate" />
+
+      <div class="modal-actions">
+        <button (click)="saveTask()">
+          {{ editingIndex !== null ? 'Guardar cambios' : 'Crear tarea' }}
+        </button>
+
+        <button class="secondary" (click)="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="brand-icon">⚡</div>
+
+    <h1>ForgeFlow</h1>
+
+    <p *ngIf="!showConfirmation">
+      {{ isRegisterMode ? 'Crea tu cuenta para gestionar proyectos.' : 'Accede a tu panel de gestión.' }}
+    </p>
+
+    <ng-container *ngIf="!showConfirmation">
+      <input *ngIf="isRegisterMode" [(ngModel)]="name" placeholder="Nombre" />
+      <input [(ngModel)]="email" type="email" placeholder="Email" />
+      <input [(ngModel)]="password" type="password" placeholder="Contraseña" />
+
+      <button (click)="submit()">
+        {{ isRegisterMode ? 'Crear cuenta' : 'Entrar' }}
+      </button>
+
+      <small class="error" *ngIf="error">{{ error }}</small>
+      <small class="success" *ngIf="message">{{ message }}</small>
+
+      <p class="switch">
+        {{ isRegisterMode ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?' }}
+        <button class="link" (click)="toggleMode()">
+          {{ isRegisterMode ? 'Iniciar sesión' : 'Registrarse' }}
+        </button>
+      </p>
+    </ng-container>
+
+    <div class="confirmation-box" *ngIf="showConfirmation">
+      <h2>Confirma tu cuenta</h2>
+      <p>{{ message }}</p>
+      <p class="hint">
+        Simulación de email: pulsa el botón para confirmar tu cuenta.
+      </p>
+
+      <button (click)="confirmAccount()">Confirmar cuenta</button>
+      <button class="secondary" (click)="toggleMode()">Volver al login</button>
+    </div>
+  </div>
+</section>

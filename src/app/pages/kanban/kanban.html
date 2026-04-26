@@ -1,0 +1,99 @@
+<section class="kanban-page">
+  <div class="kanban-header">
+    <div>
+      <h1>Kanban</h1>
+      <p>Organiza las tareas por estado y arrástralas entre columnas.</p>
+    </div>
+  </div>
+
+  <div class="kanban">
+    <div class="column"
+         cdkDropList
+         #todoList="cdkDropList"
+         [cdkDropListData]="todo"
+         [cdkDropListConnectedTo]="[doingList, doneList]"
+         (cdkDropListDropped)="drop($event)">
+      <div class="column-title">
+        <h2>Tarea inicial</h2>
+        <button (click)="openModal(todo)">+</button>
+      </div>
+
+      <article class="card" *ngFor="let item of todo; let i = index" cdkDrag>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <small>Fecha límite: {{ item.dueDate }}</small>
+
+        <div class="card-actions">
+          <button type="button" (click)="editTask(todo, i)">Editar</button>
+          <button type="button" class="danger" (click)="deleteTask(todo, i)">Borrar</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="column"
+         cdkDropList
+         #doingList="cdkDropList"
+         [cdkDropListData]="doing"
+         [cdkDropListConnectedTo]="[todoList, doneList]"
+         (cdkDropListDropped)="drop($event)">
+      <div class="column-title">
+        <h2>Tarea en proceso</h2>
+        <button (click)="openModal(doing)">+</button>
+      </div>
+
+      <article class="card" *ngFor="let item of doing; let i = index" cdkDrag>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <small>Fecha límite: {{ item.dueDate }}</small>
+
+        <div class="card-actions">
+          <button type="button" (click)="editTask(doing, i)">Editar</button>
+          <button type="button" class="danger" (click)="deleteTask(doing, i)">Borrar</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="column"
+         cdkDropList
+         #doneList="cdkDropList"
+         [cdkDropListData]="done"
+         [cdkDropListConnectedTo]="[todoList, doingList]"
+         (cdkDropListDropped)="drop($event)">
+      <div class="column-title">
+        <h2>Tarea finalizada</h2>
+        <button (click)="openModal(done)">+</button>
+      </div>
+
+      <article class="card" *ngFor="let item of done; let i = index" cdkDrag>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <small>Fecha límite: {{ item.dueDate }}</small>
+
+        <div class="card-actions">
+          <button type="button" (click)="editTask(done, i)">Editar</button>
+          <button type="button" class="danger" (click)="deleteTask(done, i)">Borrar</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2>{{ editingIndex !== null ? 'Editar tarea' : 'Nueva tarea' }}</h2>
+
+      <label>Título</label>
+      <input [(ngModel)]="title" placeholder="Título de la tarea" />
+
+      <label>¿En qué consiste?</label>
+      <textarea [(ngModel)]="description" rows="4" placeholder="Descripción de la tarea"></textarea>
+
+      <label>Fecha límite</label>
+      <input type="date" [(ngModel)]="dueDate" />
+
+      <div class="modal-actions">
+        <button (click)="saveTask()">Guardar</button>
+        <button class="secondary" (click)="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</section>
